@@ -1,30 +1,60 @@
 class Solution {
     public int swimInWater(int[][] grid) {
-        int m = grid.length, n = grid[0].length;
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
-        int[][] directions = {{0,1}, {1,0}, {0,-1}, {-1,0}};
-        Set<String> seen = new HashSet<>();
+
+        int mx[]=new int[]{-1,0,1,0};
+        int my[]=new int[]{0,1,0,-1};
+
+        int low=0;
+        int high=2501;
+        int ans=2501;
+
+        while(low<=high){
+             int mid=(low+high)/2;
+
+             if(bfs(mid,grid,mx,my)){
+                ans=mid;
+                high=mid-1;
+             }
+             else low=mid+1;
+        }
+
+        return ans;
         
-        pq.offer(new int[]{grid[0][0], 0, 0});
-        
-        while (!pq.isEmpty()) {
-            int[] curr = pq.poll();
-            int max_d = curr[0], r = curr[1], c = curr[2];
-            
-            String key = r + "," + c;
-            if (seen.contains(key)) continue;
-            seen.add(key);
-            
-            if (r == m-1 && c == n-1) return max_d;
-            
-            for (int[] dir : directions) {
-                int nr = r + dir[0], nc = c + dir[1];
-                if (nr >= 0 && nr < m && nc >= 0 && nc < n && !seen.contains(nr + "," + nc)) {
-                    int new_d = Math.max(max_d, grid[nr][nc]);
-                    pq.offer(new int[]{new_d, nr, nc});
+    }
+    public boolean bfs(int t, int grid[][], int mx[], int my[]){
+        int row=grid.length;
+        int col=grid[0].length;
+         int vis[][]=new int[row][col];
+
+        Queue<int[]> q=new LinkedList<>();
+        if(grid[0][0]<=t){
+        q.add(new int[]{0,0});
+        vis[0][0]=1;
+        }
+
+        while(q.size()>0){
+            int curr[]=q.poll();
+            int x=curr[0];
+            int y=curr[1];
+            if(x==row-1 && y==col-1 && grid[x][y]<=t) return true;
+            vis[x][y]=1;
+
+            for(int i=0;i<4;i++){
+                int newX=x+mx[i];
+                int newY=y+my[i];
+
+                if(newX>=0 && newX<row && newY>=0 && newY<col && vis[newX][newY]==0){
+                    if(grid[newX][newY]<=t){
+                    q.add(new int[]{newX,newY});
+                    vis[newX][newY]=1;
+
+                    if(newX==row-1 && newY==col-1) return true;
+                    }
                 }
             }
+            
         }
-        return -1;
+
+        return false;
     }
 }
