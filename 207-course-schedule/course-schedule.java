@@ -1,46 +1,48 @@
 class Solution {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
-         int in[]=new int[numCourses];
-         ArrayList<ArrayList<Integer>> graph=new ArrayList<>();
-         for(int i=0;i<numCourses;i++){
-            graph.add(new ArrayList<>());
-         }
-         for(int i=0;i<prerequisites.length;i++){
-            int u=prerequisites[i][0];
-            int v=prerequisites[i][1];
-            graph.get(v).add(u);
-            in[u]++;
-         }
+        int in[]=new int[numCourses];
 
-         Queue<Integer> q=new LinkedList<>();
-         boolean check[]=new boolean[numCourses];
-         for(int i=0;i<numCourses;i++){
+        for(int i[]:prerequisites){
+            in[i[0]]++;
+        }
+
+        ArrayList<Integer> graph[]=new ArrayList[numCourses];
+        for(int i=0;i<numCourses;i++) graph[i]=new ArrayList<>();
+        for(int i[]:prerequisites){
+            int v=i[0];
+            int u=i[1];
+            graph[u].add(v);
+        }
+        int vis[]=new int[numCourses];
+        
+
+        return topo(graph,in,numCourses,vis)==numCourses;
+    }
+
+    public int topo(ArrayList<Integer> graph[], int in[], int n, int vis[]){
+        Queue<Integer> q=new LinkedList<>();
+        for(int i=0;i<n;i++){
             if(in[i]==0){
                 q.add(i);
-               // check[i]=true;
+                vis[i]=1;
             }
-         }
-         
-         while(q.size()>0){
+        }
+        int ct=0;
+        while(q.size()>0){
             int curr=q.poll();
-           // in[curr]--;
-            check[curr]=true;
-            if(graph.get(curr).size()>0){
-            for(int i=0;i<graph.get(curr).size();i++){
-                in[graph.get(curr).get(i)]--;
-                if(in[graph.get(curr).get(i)]==0)
-                q.add(graph.get(curr).get(i));
-                // check[graph.get(curr).get(i)]=true;
-                // //in[graph.get(curr).get(i)]--;
-                // graph.get(curr).remove(i);
-               
-            }
-            }
-         }
+            ct++;
+            vis[curr]=1;
 
-         for(int i=0;i<numCourses;i++){
-            if( check[i]==false) return false;
-         }
-         return true;
+            for(int i=0;i<graph[curr].size();i++){
+                int x=graph[curr].get(i);
+                in[x]--;
+                if(in[x]==0 && vis[x]==0){
+                    q.add(x);
+
+                }
+            }
+        }
+        System.out.println(ct);
+        return ct;
     }
 }
