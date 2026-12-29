@@ -13,32 +13,25 @@ class Solution {
             int u=i[1];
             graph[u].add(v);
         }
-        int vis[]=new int[numCourses];
-        
-
-        return topo(graph,in,numCourses,vis)==numCourses;
+        return topo(graph,in,numCourses)==numCourses;
     }
 
-    public int topo(ArrayList<Integer> graph[], int in[], int n, int vis[]){
+    public int topo(ArrayList<Integer> graph[], int in[], int n){
         Queue<Integer> q=new LinkedList<>();
         for(int i=0;i<n;i++){
             if(in[i]==0){
                 q.add(i);
-                vis[i]=1;
             }
         }
         int ct=0;
         while(q.size()>0){
             int curr=q.poll();
             ct++;
-            vis[curr]=1;
-
             for(int i=0;i<graph[curr].size();i++){
                 int x=graph[curr].get(i);
                 in[x]--;
-                if(in[x]==0 && vis[x]==0){
+                if(in[x]==0){
                     q.add(x);
-
                 }
             }
         }
